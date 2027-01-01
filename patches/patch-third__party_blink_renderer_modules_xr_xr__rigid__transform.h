@@ -1,0 +1,18 @@
+$NetBSD$
+
+The inline destructor needs the whole gfx::Transform (clang 19).
+
+--- third_party/blink/renderer/modules/xr/xr_rigid_transform.h.orig
++++ third_party/blink/renderer/modules/xr/xr_rigid_transform.h
+@@ -11,10 +11,7 @@
+ #include "third_party/blink/renderer/core/typed_arrays/dom_typed_array.h"
+ #include "third_party/blink/renderer/modules/modules_export.h"
+ #include "third_party/blink/renderer/platform/bindings/script_wrappable.h"
+-
+-namespace gfx {
+-class Transform;
+-}
++#include "ui/gfx/geometry/transform.h"
+ 
+ namespace blink {
+ 

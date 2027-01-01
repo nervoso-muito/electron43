@@ -1,0 +1,17 @@
+$NetBSD$
+
+Find vulkan/vulkan.h: the bundled one.
+
+--- third_party/openxr/BUILD.gn.orig
++++ third_party/openxr/BUILD.gn
+@@ -149,6 +149,10 @@
+       "src/src",
+       "src/src/loader",
+     ]
++    if (is_linux) {
++      # XR_USE_GRAPHICS_API_VULKAN
++      include_dirs += [ "//third_party/vulkan-headers/src/include" ]
++    }
+ 
+     deps = [ "//third_party/jsoncpp" ]
+ 
